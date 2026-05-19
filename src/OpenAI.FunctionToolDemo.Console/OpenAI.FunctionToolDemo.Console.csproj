@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
-    <ProjectReference Include="..\OpenAI.FunctionToolDemo.Contracts\OpenAI.FunctionToolDemo.Contracts.csproj" />
+    <ProjectReference Include="..\OpenAI.FunctionToolDemo.Api\OpenAI.FunctionToolDemo.Api.csproj" />
   </ItemGroup>
 
   <PropertyGroup>

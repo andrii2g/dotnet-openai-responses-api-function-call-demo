@@ -1,4 +1,4 @@
-namespace OpenAI.FunctionToolDemo.Contracts;
+namespace OpenAI.FunctionToolDemo.Api.Contracts;
 
 public sealed record ShippingQuoteRequest(
     string? OriginCity,
