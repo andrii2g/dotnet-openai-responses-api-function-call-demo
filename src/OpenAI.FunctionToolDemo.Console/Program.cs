@@ -29,14 +29,14 @@ try
     var response = await responsesClient.CreateResponseAsync(
         new ResponsesRequest(
             Model: options.OpenAiModel,
-            Input:
-            [
+            Input: new object[]
+            {
                 new
                 {
                     role = "user",
                     content = prompt
                 }
-            ],
+            },
             Tools: tools,
             ToolChoice: "auto",
             ParallelToolCalls: false,

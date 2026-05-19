@@ -1,5 +1,6 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using System.Globalization;
 using OpenAI.FunctionToolDemo.Api.Contracts;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -89,8 +90,8 @@ static ShippingQuoteResponse CalculateQuote(ShippingQuoteRequest request, Shippi
     var totalPrice = RoundMoney(basePrice + weightPrice + speedSurcharge);
 
     var explanation = speed == ShippingSpeed.Express
-        ? $"Express delivery from {request.OriginCity} to {request.DestinationCity} for {request.WeightKg} kg: base {basePrice:0.00} UAH + weight {weightPrice:0.00} UAH + express surcharge {speedSurcharge:0.00} UAH."
-        : $"Standard delivery from {request.OriginCity} to {request.DestinationCity} for {request.WeightKg} kg: base {basePrice:0.00} UAH + weight {weightPrice:0.00} UAH.";
+        ? FormattableString.Invariant($"Express delivery from {request.OriginCity} to {request.DestinationCity} for {request.WeightKg:0.0##} kg: base {basePrice:0.00} UAH + weight {weightPrice:0.00} UAH + express surcharge {speedSurcharge:0.00} UAH.")
+        : FormattableString.Invariant($"Standard delivery from {request.OriginCity} to {request.DestinationCity} for {request.WeightKg:0.0##} kg: base {basePrice:0.00} UAH + weight {weightPrice:0.00} UAH.");
 
     return new ShippingQuoteResponse(
         request.OriginCity!,

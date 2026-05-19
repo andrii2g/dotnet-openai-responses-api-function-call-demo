@@ -1,3 +1,5 @@
+using Microsoft.Extensions.Configuration;
+
 namespace OpenAI.FunctionToolDemo.Console.Configuration;
 
 internal sealed record DemoOptions(
@@ -7,9 +9,17 @@ internal sealed record DemoOptions(
 {
     public static DemoOptions FromEnvironment()
     {
-        var apiKey = Environment.GetEnvironmentVariable("OPENAI_API_KEY");
-        var model = Environment.GetEnvironmentVariable("OPENAI_MODEL");
-        var toolApiBaseUrl = Environment.GetEnvironmentVariable("TOOL_API_BASE_URL");
+        var configuration = new ConfigurationBuilder()
+            .SetBasePath(AppContext.BaseDirectory)
+            .AddJsonFile("appsettings.json", optional: true, reloadOnChange: false)
+            .AddJsonFile("appsettings.Development.json", optional: true, reloadOnChange: false)
+            .AddUserSecrets<DemoOptions>(optional: true)
+            .AddEnvironmentVariables()
+            .Build();
+
+        var apiKey = configuration["OPENAI_API_KEY"] ?? configuration["OpenAI:ApiKey"];
+        var model = configuration["OPENAI_MODEL"] ?? configuration["OpenAI:Model"] ?? "gpt-5";
+        var toolApiBaseUrl = configuration["TOOL_API_BASE_URL"] ?? configuration["OpenAI:ToolApiBaseUrl"] ?? "http://localhost:5288";
 
         if (string.IsNullOrWhiteSpace(apiKey))
         {
@@ -18,7 +28,7 @@ internal sealed record DemoOptions(
 
         return new DemoOptions(
             apiKey,
-            string.IsNullOrWhiteSpace(model) ? "gpt-5" : model,
-            new Uri(string.IsNullOrWhiteSpace(toolApiBaseUrl) ? "http://localhost:5288" : toolApiBaseUrl));
+            model,
+            new Uri(toolApiBaseUrl));
     }
 }

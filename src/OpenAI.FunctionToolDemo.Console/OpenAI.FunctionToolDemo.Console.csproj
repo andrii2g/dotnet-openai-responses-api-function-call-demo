@@ -1,7 +1,21 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
-    <ProjectReference Include="..\OpenAI.FunctionToolDemo.Api\OpenAI.FunctionToolDemo.Api.csproj" />
+    <Compile Include="..\OpenAI.FunctionToolDemo.Api\Contracts\ShippingQuoteRequest.cs" Link="Contracts\ShippingQuoteRequest.cs" />
+    <Compile Include="..\OpenAI.FunctionToolDemo.Api\Contracts\ShippingQuoteResponse.cs" Link="Contracts\ShippingQuoteResponse.cs" />
+    <Compile Include="..\OpenAI.FunctionToolDemo.Api\Contracts\ShippingSpeed.cs" Link="Contracts\ShippingSpeed.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="10.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="appsettings.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
   </ItemGroup>
 
   <PropertyGroup>
@@ -9,6 +23,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <UserSecretsId>3bda473b-c026-4cac-a5f3-c408d07742a8</UserSecretsId>
   </PropertyGroup>
 
 </Project>
