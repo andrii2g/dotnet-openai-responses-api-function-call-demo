@@ -1,2 +1,7 @@
 <Solution>
+  <Folder Name="/src/">
+    <Project Path="src/OpenAI.FunctionToolDemo.Api/OpenAI.FunctionToolDemo.Api.csproj" />
+    <Project Path="src/OpenAI.FunctionToolDemo.Console/OpenAI.FunctionToolDemo.Console.csproj" />
+    <Project Path="src/OpenAI.FunctionToolDemo.Contracts/OpenAI.FunctionToolDemo.Contracts.csproj" />
+  </Folder>
 </Solution>

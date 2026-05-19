@@ -3,3 +3,11 @@
 ################################################################################
 
 /.dotnet-home
+/.vs/OpenAI.FunctionToolDemo.slnx/v18
+/src/OpenAI.FunctionToolDemo.Api/obj
+/src/OpenAI.FunctionToolDemo.Api/Properties
+/src/OpenAI.FunctionToolDemo.Console/obj
+/src/OpenAI.FunctionToolDemo.Contracts/obj/Debug/net10.0
+/.vs/OpenAI.FunctionToolDemo.slnx/FileContentIndex
+*.user
+/src/OpenAI.FunctionToolDemo.Contracts/obj
